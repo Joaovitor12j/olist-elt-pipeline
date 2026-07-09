@@ -38,6 +38,16 @@ docker-compose run --rm ingestion bash scripts/download_data.sh
 
 Baixa o dataset `olistbr/brazilian-ecommerce` do Kaggle para `data/raw/`.
 
+### 4. Carregar dados brutos
+
+```bash
+docker-compose run --rm ingestion python scripts/load_raw.py
+```
+
+Lê cada CSV de `data/raw/`, cria (se não existir) a tabela correspondente em
+`raw.*` com todas as colunas `TEXT` e carrega os dados via `COPY`. Ao final,
+loga a quantidade de linhas carregadas por tabela.
+
 ## Estrutura do repositório
 
 ```
